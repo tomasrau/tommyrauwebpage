@@ -30,19 +30,19 @@ import Layout from "../../layouts/Layout.astro";
 
 const WEBINAR = {
   nombre: "Economía & Finanzas: Ordenar e Invertir",
-  fecha: "Jueves 24 de septiembre de 2026",
-  hora: "19:00 h (Argentina)",
+  fecha: "Jueves 18 de febrero de 2027",
+  hora: "18:00 h (Argentina)",
   duracion: "3 horas",
   instagramUrl: "https://www.instagram.com/tommyrau_/",
   linkedinUrl: "https://www.linkedin.com/in/tomasezequielrau",
 };
 
 // Link de Google Calendar. Las horas van en UTC, igual que el .ics:
-// 19:00 ART = 22:00 UTC, y termina 01:00 UTC del día siguiente.
+// 18:00 ART = 21:00 UTC, y termina 00:00 UTC del día siguiente.
 const gcal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
   action: "TEMPLATE",
   text: `Webinar · ${WEBINAR.nombre}`,
-  dates: "20260924T220000Z/20260925T010000Z",
+  dates: "20270218T210000Z/20270219T000000Z",
   details: "Tres horas en vivo para entender el contexto económico, ordenar tus finanzas y empezar a pensar tus inversiones con criterio.\n\nEl acceso llega por mail antes del encuentro.\n\nhttps://tomasrau.ar/webinar",
   location: "Online",
 }).toString();

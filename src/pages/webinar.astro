@@ -40,18 +40,18 @@
 import Layout from "../layouts/Layout.astro";
 
 const WEBINAR = {
-  // Verificado con `date`: el 24/09/2026 cae jueves. Si la fecha cambia,
+  // Verificado con `date`: el 18/02/2027 cae jueves. Si la fecha cambia,
   // revalidar el día de la semana — un jueves que no es jueves es el tipo
   // de error que destruye la confianza en una página de venta.
-  fecha: "Jueves 24 de septiembre de 2026",
-  hora: "19:00 h (Argentina)",
+  fecha: "Jueves 18 de febrero de 2027",
+  hora: "18:00 h (Argentina)",
   duracion: "3 horas",
   modalidad: "Online, en vivo",
-  precio: "$24.999",
+  precio: "$44.999",
   // Sólo dígitos, para el botón de copiar del panel de transferencia:
   // lo que se pega en el campo "importe" de un homebanking no lleva
   // símbolo ni separador de miles.
-  precioNumero: "24999",
+  precioNumero: "44999",
   // Nombre corto, para el zócalo y la cuenta regresiva — el título largo
   // de la página no entra en una barra de una línea.
   nombreCorto: "Economía & Finanzas: Ordenar e Invertir",
@@ -60,12 +60,12 @@ const WEBINAR = {
   // en un "quedan X" que baje solo con el tiempo — ese contador es falso
   // salvo que exista una fuente real de inscriptos, y es justo el patrón
   // que el §49 del documento descarta.
-  cupos: 50,
+  cupos: 20,
   // Instante de inicio con offset EXPLÍCITO de Argentina (UTC-3, sin
   // horario de verano). Sin el offset, el navegador lo interpretaría en
   // la zona del visitante y la cuenta regresiva daría distinto según
   // desde dónde se mire.
-  inicioISO: "2026-09-24T19:00:00-03:00",
+  inicioISO: "2027-02-18T18:00:00-03:00",
   checkoutUrl: "https://mpago.li/11KHse7",
   // Datos bancarios para quien paga por transferencia.
   //
@@ -123,7 +123,7 @@ const tallyEmbedUrl = TALLY_FORM_ID
 // canal de menor fricción en mobile y sirve de respaldo aunque el
 // formulario esté embebido.
 const waComprobante = `https://wa.me/5491168659656?text=${encodeURIComponent(
-  "Hola Tomás, transferí la inscripción al webinar del 24/09 y te mando el comprobante.",
+  "Hola Tomás, transferí la inscripción al webinar del 18/02 y te mando el comprobante.",
 )}`;
 
 const hayDatosTransferencia =
@@ -246,7 +246,7 @@ const minModulo = programa.filter((m) => m.puntos.length).reduce((a, m) => a + m
 // webinar, no son un bonus inventado para esta página.
 const entregables = [
   { t: "PDF de la presentación", d: "Todo el contenido para releer sin tomar notas a las apuradas." },
-  { t: "Plantilla de presupuesto", d: "El framework de de presupuesto listo para completar con tus números." },
+  { t: "Plantilla de presupuesto", d: "El framework de presupuesto listo para completar con tus números." },
   { t: "Hoja de indicadores", d: "Qué mide cada indicador macro, cómo se lee y con qué otros se cruza." },
   { t: "Mapa de instrumentos", d: "Las familias de activos, con su perfil de riesgo, liquidez y horizonte de inversión." },
   { t: "Checklist previo a invertir", d: "Las nueve preguntas que conviene responder antes de arriesgar capital." },
@@ -273,7 +273,7 @@ const siEsParaVos = [
 ];
 
 const noEsParaVos = [
-  "Buscás recomendaciones de compra o venta de activos financierospuntuales.",
+  "Buscás recomendaciones de compra o venta de activos financieros puntuales.",
   "Esperás una promesa de rentabilidad o una estrategia para hacerte rico rápidamente.",
   "Querés señales de trading o análisis técnico de corto plazo.",
   "Ya sos un inversor profesional y entendés profundamente de economía o finanzas: el nivel es introductorio.",
@@ -581,7 +581,7 @@ const faq = [
         ))}
       </div>
       <p class="wb-time-cap">
-        Reparto real del tiempo • {totalMin} minutos, de los cuales {minModulo} son de contenido de duro.
+        Reparto real del tiempo • {totalMin} minutos, de los cuales {minModulo} son de contenido duro.
       </p>
 
       <ol class="wb-modules">
@@ -962,7 +962,7 @@ const faq = [
              backend va a rechazar es peor que no tenerlo. */
           <form class="wb-form" method="POST" action={FORMSPREE_WEBINAR} data-webinar-form>
             <input type="hidden" name="_subject" value="Inscripción webinar — transferencia" />
-            <input type="hidden" name="webinar" value="Economía, finanzas personales e inversiones • 24/09/2026" />
+            <input type="hidden" name="webinar" value="Economía, finanzas personales e inversiones • 18/02/2027" />
 
             <div class="wb-form-row">
               <div class="field">

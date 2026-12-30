@@ -13,11 +13,11 @@
 // Las horas van en UTC (sufijo Z), no en hora local: así el evento cae
 // bien en la agenda de cualquiera, sin depender de que su equipo tenga
 // bien configurada la zona de Buenos Aires. Verificado con `date`:
-// 19:00 ART = 22:00 UTC del 24/09, y termina 01:00 UTC del 25/09.
+// 18:00 ART = 21:00 UTC del 18/02, y termina 00:00 UTC del 19/02.
 import type { APIRoute } from "astro";
 
-const INICIO_UTC = "20260924T220000Z";
-const FIN_UTC = "20260925T010000Z";
+const INICIO_UTC = "20270218T210000Z";
+const FIN_UTC = "20270219T000000Z";
 
 const TITULO = "Webinar · Economía & Finanzas: Ordenar e Invertir";
 const URL_EVENTO = "https://tomasrau.ar/webinar";
@@ -60,7 +60,7 @@ export const GET: APIRoute = () => {
     "BEGIN:VEVENT",
     // UID estable: si alguien descarga el archivo dos veces, la agenda
     // actualiza el mismo evento en vez de duplicarlo.
-    "UID:webinar-economia-finanzas-2026-09-24@tomasrau.ar",
+    "UID:webinar-economia-finanzas-2027-02-18@tomasrau.ar",
     `DTSTAMP:${INICIO_UTC}`,
     `DTSTART:${INICIO_UTC}`,
     `DTEND:${FIN_UTC}`,

@@ -319,7 +319,7 @@ const ogLocale = lang === "en" ? "en_US" : "es_AR";
         const grid: N[][] = counts.map((count, ci) => {
           const x = padL + (innerW / (cols - 1)) * ci;
           svg.appendChild(Object.assign(svgEl("text", {
-            x, y: 8, class: "field-label field-cap", "text-anchor": ci === 0 ? "start" : ci === cols - 1 ? "end" : "middle",
+            x, y: 8, class: "boot-field-label field-cap", "text-anchor": ci === 0 ? "start" : ci === cols - 1 ? "end" : "middle",
           }), { textContent: caps[ci] ?? "" }));
           const slot = innerH / count;
           return Array.from({ length: count }, (_, i) => {
@@ -353,7 +353,7 @@ const ogLocale = lang === "en" ? "en_US" : "es_AR";
           const a = grid[ci - 1][Math.floor(r() * grid[ci - 1].length)];
           const b = grid[ci][Math.floor(r() * grid[ci].length)];
           const wt = svgEl("text", {
-            x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 2, class: "field-label field-weight", "text-anchor": "middle",
+            x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 2, class: "boot-field-label field-weight", "text-anchor": "middle",
           }) as SVGTextElement;
           wt.textContent = (r() * 1.8 - 0.9).toFixed(2);
           weightEls.push(wt);
@@ -366,7 +366,7 @@ const ogLocale = lang === "en" ? "en_US" : "es_AR";
         // Etiquetas de features a la izquierda y de salidas a la derecha,
         // con su valor — el grafo dice qué entra y qué sale.
         const inLabels = grid[0].map((n, i) => {
-          const tx = svgEl("text", { x: n.x - size, y: n.y + 2.5, class: "field-label", "text-anchor": "end" }) as SVGTextElement;
+          const tx = svgEl("text", { x: n.x - size, y: n.y + 2.5, class: "boot-field-label", "text-anchor": "end" }) as SVGTextElement;
           tx.textContent = inputs[i] ?? "";
           svg.appendChild(tx);
           return tx;
@@ -374,9 +374,9 @@ const ogLocale = lang === "en" ? "en_US" : "es_AR";
 
         const outVals = [0.68, 0.142, 0.34];
         const outLabels = grid[cols - 1].map((n, i) => {
-          const tx = svgEl("text", { x: n.x + size * 1.6, y: n.y - 1, class: "field-label", "text-anchor": "start" }) as SVGTextElement;
+          const tx = svgEl("text", { x: n.x + size * 1.6, y: n.y - 1, class: "boot-field-label", "text-anchor": "start" }) as SVGTextElement;
           tx.textContent = outputs[i] ?? "";
-          const vx = svgEl("text", { x: n.x + size * 1.6, y: n.y + 9, class: "field-label field-out-val", "text-anchor": "start" }) as SVGTextElement;
+          const vx = svgEl("text", { x: n.x + size * 1.6, y: n.y + 9, class: "boot-field-label field-out-val", "text-anchor": "start" }) as SVGTextElement;
           vx.textContent = (outVals[i] ?? 0).toFixed(i === 1 ? 3 : 2);
           svg.append(tx, vx);
           return [tx, vx];
